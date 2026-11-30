@@ -1,0 +1,50 @@
+﻿<div class="mb-3">
+    <label for="blogTitle" class="form-label">Blog Title</label>
+    <input type="text" class="form-control" id="blogTitle" name="BlogTitle">
+</div>
+
+<div class="mb-3">
+    <label for="author" class="form-label">Author</label>
+    <input type="text" class="form-control" id="author" name="BlogAuthor">
+</div>
+
+<div class="mb-3">
+    <label for="content" class="form-label">Content</label>
+    <textarea class="form-control" id="content" name="BlogContent" rows="5"></textarea>
+</div>
+
+<button type="button" class="btn-outline-success" id="btnSave">Success</button>
+
+@section scripts{
+    <script>
+
+    $("#btnSave").click(function () {
+        let title = $("#blogTitle").val();
+        let author = $("#author").val();
+        let content = $("#content").val();
+
+        let reqModel = {
+            BlogTitle : title,
+            BlogAuthor : author,
+            BlogContent : content
+        }
+
+        $.ajax({
+            url : '/Blog/Save',
+            method : 'POST',
+            data: {requestModel :reqModel},
+            success: function (response) {
+                alert(response.Message);
+                if (response.IsSuccess) {
+                    window.location.href = "/Blog/Index"
+                }
+            }
+        })
+
+    })
+
+  
+    
+    </script>
+}
+

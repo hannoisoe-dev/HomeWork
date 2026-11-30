@@ -1,0 +1,42 @@
+﻿@model List<BlogModel>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>BlogTitle</th>
+            <th>BlogAuthor</th>
+            <th>BlogContent</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int count = 1;
+        }
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <th>@count</th>
+                <td>@item.BlogTitle</td>
+                <td>@item.BlogAuthor</td>
+                <td>@item.BlogContent</td>
+                <td>
+                    <a href="/Blog/Edit/@item.BlogId"
+                       class="btn btn-outline-primary btn-sm">Edit</a>
+
+                    <a href="/Blog/Delete/@item.BlogId"
+                       class="btn btn-outline-danger btn-sm"
+                       onclick="return confirm('Are you sure you want to delete this blog?')">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+
+            count++;
+        }
+    </tbody>
+</table>
+
+<a href="/Blog/Create" class="btn btn-outline-success">Add Blog</a>
