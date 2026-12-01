@@ -1,0 +1,57 @@
+﻿@model BlogModel
+
+<h1>Edit Blog</h1>
+
+<input type="hidden" asp-for="BlogId" id="BlogId"/>
+
+<div class="mb-3">
+    <label asp-for="BlogTitle" class="form-label">Blog Title</label>
+    <input asp-for="BlogTitle" class="form-control" id="title" name="BlogTitle" />
+</div>
+
+<div class="mb-3">
+    <label asp-for="BlogAuthor" class="form-label">Author</label>
+    <input asp-for="BlogAuthor" class="form-control" id="author" name="BlogAuthor"/>
+</div>
+
+<div class="mb-3">
+    <label asp-for="BlogContent" class="form-label">Content</label>
+    <textarea asp-for="BlogContent" class="form-control" rows="5" id="content" name="BlogContent"></textarea>
+</div>
+
+<button type="button" class="btn btn-outline-success" id="btnUpdate">
+    Edit
+</button>
+
+@section scripts{
+    <script>
+        $("#btnUpdate").click(function () {
+            let id = $("#BlogId").val();
+            let title = $("#title").val();
+            let author = $("#author").val();
+            let content = $("#content").val();
+
+            let reqModel = {
+                BlogId : id,
+                BlogTitle : title,
+                BlogAuthor : author,
+                BlogContent : content
+            }
+
+            $.ajax({
+                url : '/Blog/Update',
+                method : 'Patch',
+                    data : { requestModel : reqModel },
+                success: function(response) {
+                    alert(response.Message);
+                    if (response.IsSuccess) {
+                        window.location.href = "/Blog/Index"
+                    }
+
+                }
+
+
+            })
+        })
+    </script>
+}
